@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariah Daniels — Data Analyst, Healthcare</title>
+<style>
+  :root {
+    --ink: #1a2b33;
+    --slate: #4a5c63;
+    --teal: #0e7c86;
+    --teal-dark: #0a5960;
+    --sand: #f6f2ea;
+    --paper: #ffffff;
+    --line: #e3ddd2;
+    --accent: #d98a4b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--ink);
+    background: var(--sand);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sans {
+    font-family: 'Segoe UI', 'Helvetica Neue', system-ui, sans-serif;
+  }
+  a { color: var(--teal-dark); }
+
+  header.hero {
+    background: linear-gradient(160deg, var(--teal-dark), var(--teal));
+    color: #fff;
+    padding: 3.5rem 1.5rem 3rem;
+    text-align: center;
+  }
+  .avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: 3px solid rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.4rem;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  header.hero h1 {
+    font-size: 2.3rem;
+    line-height: 1.15;
+    letter-spacing: 0.5px;
+  }
+  header.hero .title {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 0.8rem;
+    color: #d6ecee;
+  }
+  .hero-links {
+    margin-top: 1.6rem;
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.65rem 1.3rem;
+    border-radius: 40px;
+    display: inline-block;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  .btn-solid { background: #fff; color: var(--teal-dark); }
+  .btn-solid:hover { transform: translateY(-2px); }
+  .btn-ghost { border: 1.5px solid rgba(255,255,255,0.7); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+  }
+  section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 2rem 1.6rem;
+    margin-top: 2rem;
+  }
+  section:first-of-type { margin-top: -2rem; position: relative; z-index: 2; }
+
+  h2 {
+    font-size: 1.5rem;
+    color: var(--teal-dark);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--sand);
+  }
+  .bio p { margin-bottom: 1rem; }
+  .bio p:last-child { margin-bottom: 0; }
+
+  .skill-group { margin-bottom: 1.6rem; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-group h3 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.7rem;
+  }
+  .skill-group ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .skill-group li {
+    background: var(--sand);
+    border-left: 3px solid var(--teal);
+    padding: 0.6rem 0.9rem;
+    border-radius: 4px;
+    font-size: 0.98rem;
+  }
+  .skill-group li strong { color: var(--teal-dark); }
+
+  .contact { text-align: center; }
+  .contact p.lead {
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--slate);
+    margin-bottom: 1.2rem;
+  }
+  .contact a.link-line {
+    font-family: 'Segoe UI', sans-serif;
+    display: inline-block;
+    word-break: break-all;
+    font-size: 0.95rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.8rem;
+    color: var(--slate);
+  }
+
+  @media (min-width: 620px) {
+    header.hero h1 { font-size: 2.9rem; }
+    .skill-group ul { display: grid; grid-template-columns: 1fr 1fr; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    header.hero {
+      background: none;
+      color: var(--ink);
+      padding: 1rem 0 0.5rem;
+      text-align: left;
+      border-bottom: 2px solid var(--teal);
+    }
+    .avatar, .hero-links { display: none; }
+    header.hero .title { color: var(--teal-dark); }
+    section {
+      border: none;
+      padding: 1rem 0;
+      margin-top: 0.5rem;
+      border-radius: 0;
+      page-break-inside: avoid;
+    }
+    section:first-of-type { margin-top: 1rem; }
+    .skill-group li { background: none; border-left: 2px solid #999; }
+    footer { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="avatar" aria-hidden="true">MD</div>
+  <h1>Mariah Daniels</h1>
+  <p class="title">Data Analyst — Healthcare</p>
+  <div class="hero-links">
+    <a class="btn btn-solid" href="https://www.linkedin.com/in/mariah-daniels-3870765a" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    <a class="btn btn-ghost" href="#skills">View Skills</a>
+  </div>
+</header>
+
+<main>
+  <section class="bio" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    <p>I turn healthcare data into decisions that improve care and operations. As a Data Analyst working across the healthcare data ecosystem — Epic EMR for clinical and operational data, RedCap for research data collection, Databricks for large-scale data processing, and Tableau and Cognos for dashboards and reporting — I help bridge the gap between clinical workflows, research data, and the technical infrastructure that supports them.</p>
+    <p>I'm currently pursuing a Bachelor's degree in Data Science with a concentration in Business Analytics at Arizona State University, deepening my foundation in statistical methods and business strategy to complement my hands-on healthcare analytics experience.</p>
+    <p>I'm driven by the belief that better data means better patient outcomes — and I enjoy working at the intersection of clinical systems, research processes, and data-driven storytelling.</p>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills</h2>
+
+    <div class="skill-group">
+      <h3>Clinical &amp; Healthcare Data</h3>
+      <ul>
+        <li><strong>Epic EMR</strong> — clinical and operational data extraction, reporting</li>
+        <li>Healthcare workflow analysis</li>
+        <li>HIPAA-compliant data handling</li>
+        <li>EHR data structures and clinical documentation standards</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <h3>Research Data Management</h3>
+      <ul>
+        <li><strong>RedCap</strong> — research database design and data collection</li>
+        <li>Data integrity and quality assurance for clinical studies</li>
+        <li>Survey / instrument design</li>
+        <li>IRB-compliant data governance</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <h3>Data Engineering &amp; Processing</h3>
+      <ul>
+        <li><strong>Databricks</strong> — large-scale data processing and transformation</li>
+        <li>SQL for data querying and manipulation</li>
+        <li>Pipeline development for structured and semi-structured data</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <h3>Visualization &amp; Reporting</h3>
+      <ul>
+        <li><strong>Tableau</strong> — interactive dashboards and data storytelling</li>
+        <li><strong>Cognos</strong> — enterprise BI and automated reporting</li>
+        <li><strong>Excel</strong> — data cleaning, pivot tables, ad hoc analysis</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <h3>Core Strengths</h3>
+      <ul>
+        <li>End-to-end data lifecycle management (collection → processing → visualization → reporting)</li>
+        <li>Bridging clinical, research, and technical stakeholders</li>
+        <li>Data-driven decision support in healthcare settings</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Get in Touch</h2>
+    <p class="lead">Let's connect and talk healthcare data.</p>
+    <a class="btn btn-solid" style="background:var(--teal);color:#fff;" href="https://www.linkedin.com/in/mariah-daniels-3870765a" target="_blank" rel="noopener">Visit my LinkedIn</a>
+    <p style="margin-top:1rem;">
+      <a class="link-line" href="https://www.linkedin.com/in/mariah-daniels-3870765a" target="_blank" rel="noopener">www.linkedin.com/in/mariah-daniels-3870765a</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Mariah Daniels · Data Analyst, Healthcare
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<div data-taes-badge style="text-align:center;padding:14px 16px;font:13px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#8a93ad;background:#0B1440;border-top:1px solid rgba(45,160,222,0.25);">Powered by <a href="https://www.theaiexitstrategy.com" target="_blank" rel="noopener" style="color:#2DA0DE;text-decoration:none;font-weight:700;">The AI Exit Strategy</a></div></body>
+</html>
